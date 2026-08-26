@@ -1,0 +1,22 @@
+SELECT
+  SQLDATE,
+  DATEADDED,
+  Actor1Code,
+  Actor1Name,
+  Actor2Code,
+  Actor2Name,
+  EventCode,
+  EventBaseCode
+FROM `gdelt-bq.gdeltv2.events`
+WHERE SQLDATE BETWEEN 20260101 AND 20260105
+  AND CAST(SUBSTR(CAST(DATEADDED AS STRING), 1, 8) AS INT64)
+      BETWEEN 20260101 AND 20260105
+  AND CAST(SUBSTR(CAST(DATEADDED AS STRING), 1, 8) AS INT64) = SQLDATE
+  AND Actor1Code IS NOT NULL AND Actor1Code != ''
+  AND Actor1Name IS NOT NULL AND Actor1Name != ''
+  AND Actor2Code IS NOT NULL AND Actor2Code != ''
+  AND Actor2Name IS NOT NULL AND Actor2Name != ''
+  AND EventCode IS NOT NULL AND EventCode != ''
+  AND EventBaseCode IS NOT NULL AND EventBaseCode != ''
+  AND DATEADDED IS NOT NULL
+ORDER BY DATEADDED
